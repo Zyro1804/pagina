@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Landing con Login</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  body {
+    background: #f9fafb;
+    color: #1f2937;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* LOGIN */
+  .login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff, #eef2ff);
+  }
+
+  .login-card {
+    background: #ffffff;
+    padding: 35px;
+    width: 320px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .login-card h2 {
+    color: #111827;
+    margin-bottom: 20px;
+  }
+
+  .login-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #111827;
+    outline: none;
+  }
+
+  .login-card button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  .login-card button:hover {
+    background: #4338ca;
+  }
+
+  /* LOGIN BRANDING */
+.login-logo {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(236,72,153,0.4);
+}
+
+.login-logo span {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.login-card h2 {
+  margin-bottom: 5px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+.login-card button {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+}
+
+.login-card button:hover {
+  background: linear-gradient(135deg, #db2777, #be185d);
+}
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid #e5e7eb;
+    z-index: 1000;
+  }
+
+  .nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e451d0;
+  }
+
+  .nav-links a {
+    color: #4b5563;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: #111827;
+  }
+
+  .user-name {
+    margin-left: 25px;
+    font-size: 14px;
+    color: #e451d0;
+    font-weight: 500;
+  }
+
+  /* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 255, 255, 0.85)
+    ),
+    url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f') center / cover;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 700px;
+  padding: 20px;
+}
+
+.tituloP {
+  font-size: 52px;
+  color: #e451d0;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.hero-slogan {
+  font-size: 20px;
+  color: #444;
+  line-height: 1.6;
+}
+
+  section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #111827;
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  }
+
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .card h3 {
+    color: #111827;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    color: #4b5563;
+    font-size: 15px;
+  }
+
+  /* INFO */
+  .info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .info img {
+    width: 100%;
+    border-radius: 18px;
+  }
+
+  .info h2 {
+    font-size: 30px;
+    color: #111827;
+    margin-bottom: 15px;
+  }
+
+  .info p {
+    color: #374151;
+  }
+
+ h1.tituloP {
+  color: #e451d0;
+}
+
+  footer {
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding: 30px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+  }
+  .logo-img {
+  width: 50px;
+  height: 70px;
+  object-fit: contain;
+}
+
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 36px;
+    }
+
+    .info {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="login">
+  <div class="login-card">
+
+    <!-- LOGO -->
+    <div class="login-logo">
+      <span>SBELTA</span>
+    </div>
+
+    <h2>Bienvenido</h2>
+    <p class="login-subtitle">Accede al sistema</p>
+
+    <input type="text" id="username" placeholder="Ingresa tu nombre">
+
+    <button onclick="login()">Entrar</button>
+
+  </div>
+</div>
+
+  <!-- LANDING -->
+  <div id="landing" class="hidden">
+
+    <!-- HEADER -->
+   <header>
+  <nav class="nav">
+
+    <div class="logo-container">
+      <img
+        src="SBELTA.jpg"
+        alt="Logo SBELTA"
+        class="logo-img"
+      >
+    </div>
+
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Ejercicio</a>
+      <a href="#info">Información</a>
+      <a href="#contacto">Contacto</a>
+      <span class="user-name userDisplay"></span>
+    </div>
+
+  </nav>
+</header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1 class="tituloP">Bienvenido a SBELTA</h1>
+        <p class="hero-slogan">Transforma tu cuerpo. Fortalece tu mente.</p>
+    </div>
+    </section>
+
+    <!-- SERVICIOS -->
+            <section id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+
+        <div class="cards">
+
+            <div class="card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061" alt="Comida saludable">
+            <div class="card-content">
+                <h3>Comida Saludable</h3>
+                <p>Planes nutricionales balanceados que nutren tu cuerpo y potencian tu energía.</p>
+            </div>
+            </div>
+
+            <div class="card">
+            <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74" alt="Rutinas de ejercicio">
+            <div class="card-content">
+                <h3>Rutinas de Entrenamiento</h3>
+                <p>Ejercicios diseñados para mejorar fuerza, resistencia y disciplina.</p>
+            </div>
+            </div>
+
+            <div class="card">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773" alt="Apoyo mental">
+            <div class="card-content">
+                <h3>Bienestar Mental</h3>
+                <p>Hábitos y enfoque mental para mantener equilibrio y motivación constante.</p>
+            </div>
+            </div>
+
+        </div>
+        </section>
+
+
+    <!-- INFO -->
+    <section id="info">
+    <div class="info">
+
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773" alt="Bienestar SBELTA">
+
+        <div class="info-text">
+        <h2>¿Qué es SBELTA?</h2>
+        <p>
+            SBELTA es una plataforma enfocada en el bienestar integral.
+            Combinamos alimentación saludable, entrenamiento físico y
+            equilibrio mental para ayudarte a construir hábitos reales y
+            sostenibles.
+        </p>
+
+        <p>
+            No se trata solo de verte bien, sino de sentirte fuerte, enfocado
+            y en control de tu vida día a día.
+        </p>
+        </div>
+
+    </div>
+    </section>
+
+
+    <!-- FOOTER -->
+  <footer id="contacto">
+  © 2026 SBELTA · <span class="user-name userDisplay"></span>
+</footer>
+  </div>
+
+ <script>
+  // al cargar la página
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = localStorage.getItem('user');
+
+    if (user) {
+      iniciarSesion(user);
+    }
+  });
+
+  function login() {
+    const username = document.getElementById('username').value.trim();
+    if (!username) {
+      alert('Escribe tu nombre');
+      return;
+    }
+
+    // guardar en localStorage
+    localStorage.setItem('user', username);
+
+    iniciarSesion(username);
+  }
+
+  function iniciarSesion(username) {
+    // mostrar nombre en header y footer
+    document.querySelectorAll('.userDisplay')
+      .forEach(el => el.textContent = `👤 ${username}`);
+
+    // eliminar login si existe
+    const loginDiv = document.getElementById('login');
+    if (loginDiv) {
+      loginDiv.remove();
+    }
+
+    // mostrar landing
+    document.getElementById('landing').classList.remove('hidden');
+  }
+</script>
+
+
+</body>
+</html>
